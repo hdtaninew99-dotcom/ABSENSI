@@ -1,0 +1,222 @@
+{
+  "entities": {
+    "Admin": {
+      "title": "Admin",
+      "description": "Daftar UID administrator terpercaya HD TANI",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "addedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["email", "addedBy", "createdAt"]
+    },
+    "Pengguna": {
+      "title": "Pengguna",
+      "description": "Profil pengguna dan hak akses role (ADMIN atau KARYAWAN)",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "role": { "type": "string", "enum": ["ADMIN", "KARYAWAN"] },
+        "employeeCode": { "type": "string" },
+        "position": { "type": "string" },
+        "phone": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["uid", "email", "displayName", "role", "active", "createdAt", "updatedAt"]
+    },
+    "Karyawan": {
+      "title": "Karyawan",
+      "description": "Master data karyawan HD TANI beserta jadwal kerja khusus",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "employeeCode": { "type": "string" },
+        "fullName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "position": { "type": "string" },
+        "department": { "type": "string" },
+        "active": { "type": "boolean" },
+        "workStartTime": { "type": "string" },
+        "workEndTime": { "type": "string" },
+        "lateToleranceMinutes": { "type": "integer" },
+        "workDays": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "employeeCode", "fullName", "email", "position", "active", "workStartTime", "workEndTime", "lateToleranceMinutes", "workDays", "createdAt", "updatedAt"]
+    },
+    "Kehadiran": {
+      "title": "Kehadiran",
+      "description": "Catatan absensi masuk & pulang harian (Zona Waktu Asia/Jakarta WIB)",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "employeeName": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "checkInTimeText": { "type": "string" },
+        "checkOutTimeText": { "type": "string" },
+        "checkInMillis": { "type": "integer" },
+        "checkOutMillis": { "type": "integer" },
+        "checkInAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" },
+        "checkOutAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" },
+        "status": { "type": "string", "enum": ["HADIR", "TERLAMBAT", "IZIN", "SAKIT", "CUTI", "ALPHA"] },
+        "lateMinutes": { "type": "integer" },
+        "durationMinutes": { "type": "integer" },
+        "checkInLat": { "type": "number" },
+        "checkInLng": { "type": "number" },
+        "checkInAddress": { "type": "string" },
+        "checkInMockSuspected": { "type": "boolean" },
+        "checkOutLat": { "type": "number" },
+        "checkOutLng": { "type": "number" },
+        "checkOutAddress": { "type": "string" },
+        "checkOutMockSuspected": { "type": "boolean" },
+        "checkInPhotoId": { "type": "string" },
+        "checkOutPhotoId": { "type": "string" },
+        "checkInLocationId": { "type": "string" },
+        "checkOutLocationId": { "type": "string" },
+        "correctionReason": { "type": "string" },
+        "correctedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "employeeName", "dateKey", "status", "lateMinutes", "durationMinutes", "checkInMockSuspected", "createdAt", "updatedAt"]
+    },
+    "FotoKehadiran": {
+      "title": "FotoKehadiran",
+      "description": "Foto selfie absensi dan bukti izin terkompresi",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "attendanceId": { "type": "string" },
+        "kind": { "type": "string", "enum": ["CHECK_IN", "CHECK_OUT", "LEAVE_PROOF"] },
+        "imageBase64": { "type": "string" },
+        "mimeType": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "attendanceId", "kind", "imageBase64", "mimeType", "createdAt"]
+    },
+    "LokasiKehadiran": {
+      "title": "LokasiKehadiran",
+      "description": "Koordinat GPS terpisah saat absen masuk/pulang",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "attendanceId": { "type": "string" },
+        "kind": { "type": "string", "enum": ["CHECK_IN", "CHECK_OUT"] },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "accuracyMeters": { "type": "number" },
+        "address": { "type": "string" },
+        "mockSuspected": { "type": "boolean" },
+        "provider": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "attendanceId", "kind", "latitude", "longitude", "accuracyMeters", "address", "mockSuspected", "provider", "createdAt"]
+    },
+    "JadwalKerja": {
+      "title": "JadwalKerja",
+      "description": "Pengaturan jam kerja standar dan khusus karyawan",
+      "type": "object",
+      "properties": {
+        "scope": { "type": "string", "enum": ["DEFAULT", "EMPLOYEE"] },
+        "employeeId": { "type": "string" },
+        "userId": { "type": "string" },
+        "label": { "type": "string" },
+        "startTime": { "type": "string" },
+        "endTime": { "type": "string" },
+        "lateToleranceMinutes": { "type": "integer" },
+        "workDays": { "type": "array" },
+        "updatedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["scope", "label", "startTime", "endTime", "lateToleranceMinutes", "workDays", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "PermintaanCuti": {
+      "title": "PermintaanCuti",
+      "description": "Pengajuan izin pribadi, sakit, cuti, dan keperluan mendadak",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "employeeName": { "type": "string" },
+        "type": { "type": "string", "enum": ["IZIN", "SAKIT", "CUTI", "MENDADAK"] },
+        "startDate": { "type": "string" },
+        "endDate": { "type": "string" },
+        "reason": { "type": "string" },
+        "proofPhotoId": { "type": "string" },
+        "status": { "type": "string", "enum": ["MENUNGGU", "DISETUJUI", "DITOLAK"] },
+        "adminNote": { "type": "string" },
+        "reviewedBy": { "type": "string" },
+        "reviewedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "employeeName", "type", "startDate", "endDate", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "Liburan": {
+      "title": "Liburan",
+      "description": "Daftar hari libur resmi perusahaan",
+      "type": "object",
+      "properties": {
+        "dateKey": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["dateKey", "name", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Pemberitahuan": {
+      "title": "Pemberitahuan",
+      "description": "Notifikasi real-time status absensi dan persetujuan izin",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "type": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "title", "message", "type", "read", "createdAt"]
+    },
+    "LogAudit": {
+      "title": "LogAudit",
+      "description": "Catatan audit tidak dapat diubah atas setiap perubahan admin",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string" },
+        "actorName": { "type": "string" },
+        "action": { "type": "string" },
+        "targetType": { "type": "string" },
+        "targetId": { "type": "string" },
+        "reason": { "type": "string" },
+        "beforeSummary": { "type": "string" },
+        "afterSummary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["actorUid", "actorName", "action", "targetType", "targetId", "reason", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": { "schema": { "$ref": "Admin" }, "description": "Daftar UID admin" },
+    "/pengguna/{uid}": { "schema": { "$ref": "Pengguna" }, "description": "Profil pengguna dan hak akses" },
+    "/karyawan/{karyawanId}": { "schema": { "$ref": "Karyawan" }, "description": "Master karyawan HD TANI" },
+    "/kehadiran/{kehadiranId}": { "schema": { "$ref": "Kehadiran" }, "description": "Rekam absensi harian" },
+    "/foto_kehadiran/{photoId}": { "schema": { "$ref": "FotoKehadiran" }, "description": "Foto selfie absensi dan bukti izin" },
+    "/lokasi_kehadiran/{lokasiId}": { "schema": { "$ref": "LokasiKehadiran" }, "description": "Audit lokasi GPS absensi" },
+    "/jadwal_kerja/{jadwalId}": { "schema": { "$ref": "JadwalKerja" }, "description": "Pengaturan jadwal kerja" },
+    "/permintaan_cuti/{cutiId}": { "schema": { "$ref": "PermintaanCuti" }, "description": "Pengajuan izin, sakit, cuti" },
+    "/liburan/{liburanId}": { "schema": { "$ref": "Liburan" }, "description": "Kalender hari libur" },
+    "/pemberitahuan/{notifId}": { "schema": { "$ref": "Pemberitahuan" }, "description": "Notifikasi pengguna" },
+    "/log_audit/{logId}": { "schema": { "$ref": "LogAudit" }, "description": "Log audit admin append-only" }
+  }
+}

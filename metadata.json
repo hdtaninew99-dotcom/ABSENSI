@@ -1,0 +1,6 @@
+{
+  "name": "HD Tani Absensi",
+  "description": "Aplikasi absensi karyawan online HD TANI dengan selfie kamera, GPS real-time, dashboard admin & karyawan, jadwal kerja, pengajuan izin/cuti, log audit, dan laporan kehadiran.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
